@@ -79,11 +79,18 @@ class Lekero:
 
     def q(self, nev, **kw):
         """Egy riport sorai; hiba esetén üres lista (a hiba a dashboardon is megjelenik)."""
+        import time
         from googleapiclient.errors import HttpError
         self.hivas += 1
         try:
-            r = self.ya.reports().query(ids="channel==MINE", startDate=self.kezd, endDate=self.veg, **kw).execute()
-            return r.get("rows", [])
+            for proba in range(3):   # az 5xx hibák a YouTube oldalán gyakran alkalmiak: kétszer újrapróbáljuk
+                try:
+                    r = self.ya.reports().query(ids="channel==MINE", startDate=self.kezd, endDate=self.veg, **kw).execute()
+                    return r.get("rows", [])
+                except HttpError as e:
+                    if e.status_code < 500 or proba == 2:
+                        raise
+                    time.sleep(2 * (proba + 1))
         except HttpError as e:
             if "accessNotConfigured" in str(e.content):   # az API nincs bekapcsolva a Cloud-projektben: nincs értelme folytatni
                 raise SystemExit("A YouTube Analytics API nincs engedélyezve a Google Cloud-projektben. Kapcsold be:\n"
