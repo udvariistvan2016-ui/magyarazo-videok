@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adatvédelmi tájékoztató</title>
+<meta name="description" content="Adatvédelmi tájékoztató a 3b1b-videok-feltolto alkalmazáshoz (YouTube-feltöltés és saját csatorna statisztikái).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F8;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6576;--line:#D9DEE6;--stage:#141B27;--stage-ink:#E6E9EE;--stage-muted:#B9C1CE;--kek:#1F7FA3;
+  --serif:"STIX Two Text","Cambria","Georgia",serif;--sans:"Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--surface:#1A2130;--ink:#E6E9EE;--muted:#9BA4B4;--line:#2C3546;--stage:#0C1119;--kek:#58C4DD;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--surface:#1A2130;--ink:#E6E9EE;--muted:#9BA4B4;--line:#2C3546;--stage:#0C1119;--kek:#58C4DD;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.6}
+a{color:var(--kek)}
+header{background:var(--stage);color:var(--stage-ink)}
+.in{max-width:46rem;margin:0 auto;padding:0 1rem}
+header .in{padding-top:1.6rem;padding-bottom:1.5rem}
+header a{color:var(--stage-muted);text-decoration:none;font-size:.92rem}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15;margin:.5rem 0 .3rem}
+header p{margin:0;color:var(--stage-muted)}
+main{padding:1.5rem 0 3rem}
+h2{font-family:var(--serif);font-weight:400;font-size:1.35rem;margin:1.8rem 0 .4rem}
+ul{padding-left:1.2rem}
+li{margin:.25rem 0}
+code{font-family:Consolas,Menlo,monospace;font-size:.9em}
+.en{margin-top:2.5rem;padding:1rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.en h2{margin-top:0}
+.kicsi{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a href="./">← Magyarázó videók</a>
+    <h1>Adatvédelmi tájékoztató</h1>
+    <p>A „3b1b-videok-feltolto” alkalmazáshoz · hatályos: 2026. december 1.</p>
+  </div>
+</header>
+<main class="in">
+  <p>A „3b1b-videok-feltolto” egy saját használatú eszköz. Udvari István ezzel tölti fel a magyarázó videóit a saját YouTube-csatornájára, és ezzel kéri le a csatorna teljesítményadatait egy saját, jelszóval védett dashboardhoz. Az alkalmazás nem szolgáltatás mások számára, és más felhasználók adataihoz nem fér hozzá.</p>
+
+  <h2>Milyen adatokhoz fér hozzá?</h2>
+  <p>Csak annak a YouTube-csatornának az adataihoz, amelynek tulajdonosa a Google-bejelentkezéskor ehhez kifejezetten hozzájárult:</p>
+  <ul>
+    <li>a csatorna videóinak adatai (cím, leírás, láthatóság, megjelenés dátuma) és nyilvános számlálói (nézés, lájk, komment);</li>
+    <li>a YouTube Analytics <b>összesített, anonim</b> statisztikái: nézési idő, megtartás, forgalmi források, eszköztípus, ország, korcsoport- és nemi megoszlás százalékban;</li>
+    <li>a videók feltöltéséhez, borítójának és feliratának beállításához szükséges jogosultság.</li>
+  </ul>
+  <p>Az alkalmazás <b>nem fér hozzá a nézők személyes adataihoz</b>: a YouTube az API-n keresztül csak összesített adatot ad, egyes nézőkre visszavezethető információt nem.</p>
+
+  <h2>Mire használja?</h2>
+  <ul>
+    <li>A csatorna videóinak feltöltésére és kezelésére.</li>
+    <li>Egy statisztikai dashboard előállítására, amely a videók teljesítményét mutatja (pl. melyik jelenetnél hagyják abba a nézést), hogy a videók javíthatók legyenek.</li>
+  </ul>
+  <p>Az adatokat nem használja hirdetésre, profilalkotásra vagy gépi tanulási modell tanítására, és nem adja el.</p>
+
+  <h2>Hol tárolódnak az adatok?</h2>
+  <ul>
+    <li>A Google-hozzáférési token a tulajdonos saját számítógépén, illetve a napi automatikus frissítéshez a GitHub titkosított titoktárában (GitHub Actions secret) van.</li>
+    <li>A statisztikák a dashboard oldalán <b>titkosítva</b> (AES-256-GCM) kerülnek a GitHub Pages-re; jelszó nélkül nem olvashatók.</li>
+    <li>Az adatokat harmadik félnek nem adjuk át. Az adatkezelésben a Google (YouTube API) és a GitHub (tárhely, automatikus futtatás) vesz részt, a saját adatvédelmi feltételeik szerint.</li>
+  </ul>
+
+  <h2>Google API-szabályok</h2>
+  <p>Az alkalmazás a Google API-kból kapott adatok használatakor betartja a <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a> előírásait, beleértve a korlátozott használatra (Limited Use) vonatkozó követelményeket. A YouTube API használatára a <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Általános Szerződési Feltételei</a> és a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google adatvédelmi irányelvei</a> vonatkoznak.</p>
+
+  <h2>A hozzáférés visszavonása és törlés</h2>
+  <ul>
+    <li>A hozzáférés bármikor visszavonható a Google-fiók beállításaiban: <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>. Ezután az alkalmazás semmilyen adatot nem tud lekérni.</li>
+    <li>A tárolt statisztikák a dashboard fájljának törlésével megszűnnek; a token a gépről és a GitHub titoktárából törölhető.</li>
+  </ul>
+
+  <h2>Kapcsolat</h2>
+  <p>Kérdés esetén: Udvari István, a <a href="https://github.com/udvariistvan2016-ui/magyarazo-videok/issues" target="_blank" rel="noopener">GitHub-tároló hibajegyein</a> keresztül.</p>
+
+  <section class="en" lang="en">
+    <h2>Privacy policy (English summary)</h2>
+    <p>“3b1b-videok-feltolto” is a personal tool used by its developer, Udvari István, to upload videos to his own YouTube channel and to read that channel's statistics for a private, password-protected dashboard. It only accesses the channel whose owner explicitly granted consent via Google sign-in: video metadata and public counters, aggregated and anonymous YouTube Analytics reports, and the permissions needed to upload videos, thumbnails and captions. It does not access viewers' personal data, does not sell or share data with third parties, and does not use it for advertising or model training. Tokens are stored on the owner's computer and in encrypted GitHub Actions secrets; dashboard data is published only in encrypted form. Use of data received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Access can be revoked at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>. Contact: via the <a href="https://github.com/udvariistvan2016-ui/magyarazo-videok/issues" target="_blank" rel="noopener">GitHub repository issues</a>.</p>
+  </section>
+  <p class="kicsi">Utolsó módosítás: 2026. 12. 01.</p>
+</main>
+</body>
+</html>
