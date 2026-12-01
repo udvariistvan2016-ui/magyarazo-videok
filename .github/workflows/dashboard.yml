@@ -1,0 +1,39 @@
+# Napi YouTube-frissítés a jelszóval védett dashboardon (.github/dashboard/frissites.py).
+# Kézzel is indítható: Actions → „Dashboard frissítése” → Run workflow.
+name: Dashboard frissítése
+
+on:
+  schedule:
+    - cron: "30 4 * * *"   # 05:30 / 06:30 magyar idő szerint (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+
+jobs:
+  frissites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet cryptography google-api-python-client google-auth
+      - name: YouTube-adatok lekérése és újratitkosítás
+        run: python .github/dashboard/frissites.py
+        env:
+          DASHBOARD_JELSZO: ${{ secrets.DASHBOARD_JELSZO }}
+          YT_TOKEN: ${{ secrets.YT_TOKEN }}
+      - name: Commit és push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add dashboard.html
+          git diff --cached --quiet && { echo "nincs változás"; exit 0; }
+          git commit -m "Dashboard: napi YouTube-frissítés"
+          git push
